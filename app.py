@@ -12,7 +12,6 @@ from analytics import (
     classify_feedback
 )
 from database import create_tables
-
 # Initialize database tables
 create_tables()
 
