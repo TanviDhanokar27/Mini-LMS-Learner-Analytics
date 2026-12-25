@@ -46,10 +46,19 @@ st.divider()
 
 # ---------------- SIDEBAR ----------------
 
+
 st.sidebar.title("Navigation")
-menu = st.sidebar.radio(
-    "Select Module",
-    [
+
+is_demo = st.session_state.get("demo_mode", False)
+
+if is_demo:
+    st.sidebar.info("👁️ Examiner Demo Mode — Read Only")
+    menu_options = [
+        "Home",
+        "Learner Analytics"
+    ]
+else:
+    menu_options = [
         "Home",
         "Student Management",
         "Course Management",
@@ -57,7 +66,12 @@ menu = st.sidebar.radio(
         "Learner Analytics",
         "Data Import / Export"
     ]
+
+menu = st.sidebar.radio(
+    "Select Module",
+    menu_options
 )
+
 
 st.sidebar.divider()
 
