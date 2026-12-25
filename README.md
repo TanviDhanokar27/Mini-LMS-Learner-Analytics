@@ -6,7 +6,7 @@ A Python-based Learning Management System designed to manage students, courses, 
 
 The Mini LMS is an interactive web application built using Python and Streamlit. It combines student and course management with data analytics to help administrators monitor academic performance, identify at-risk learners and understand student feedback.
 
-The platform transforms raw student and enrolment data into meaningful insights through interactive dashboards and automated rule-based recommendations.
+The platform transforms raw student and enrolment data into meaningful insights through interactive dashboards and rule-based recommendations.
 
 ## 🎯 Key Features
 
@@ -44,7 +44,7 @@ The platform transforms raw student and enrolment data into meaningful insights 
 ### 6. Student Feedback Analysis
 - Categorise student feedback using keyword-based classification.
 - Identify technical issues and course difficulties.
-- Analyse instructor support and learning material feedback.
+- Analyse learning material feedback.
 - Visualise feedback category distribution.
 
 ### 7. Excel Import & Export
@@ -58,6 +58,23 @@ The platform transforms raw student and enrolment data into meaningful insights 
 - Administrator login.
 - Session-based authentication.
 - Logout functionality.
+
+## 🖥️ Application Screenshots
+
+### Student Management
+![Student Management](screenshots/students.png)
+
+### Course Management
+![Course Management](screenshots/courses.png)
+
+### Enrolment & Progress Tracking
+![Enrolment](screenshots/enrolment.png)
+
+### Learner Analytics Dashboard
+![Learner Analytics](screenshots/analytics.png)
+
+### Data Import & Export
+![Data Import Export](screenshots/import-export.png)
 
 ## 🛠️ Technology Stack
 
@@ -110,4 +127,112 @@ cd Mini-LMS-Learner-Analytics
 ### 2. Create a virtual environment
 
 ```bash
-python -m venv v
+python -m venv venv
+```
+
+### 3. Activate the virtual environment
+
+For Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+For macOS/Linux:
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure administrator credentials
+
+Create a folder named `.streamlit` in the project root.
+
+Inside it, create `secrets.toml`:
+
+```toml
+[admin]
+username = "your_admin_username"
+password = "your_secure_password"
+```
+
+Do not upload this file to GitHub.
+
+### 6. Initialise the database
+
+```bash
+python database.py
+```
+
+### 7. Generate sample data
+
+```bash
+python sample_data.py
+```
+
+Run the sample data script only when you want to populate a fresh database with demonstration records.
+
+### 8. Run the application
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in your terminal to access the application.
+
+## 📁 Project Structure
+
+```text
+Mini-LMS-Learner-Analytics/
+│
+├── .streamlit/
+│   └── secrets.toml
+│
+├── screenshots/
+│   ├── students.png
+│   ├── courses.png
+│   ├── enrolment.png
+│   ├── analytics.png
+│   └── import-export.png
+│
+├── app.py
+├── auth.py
+├── database.py
+├── analytics.py
+├── sample_data.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+## 🚀 Future Enhancements
+
+- Machine learning-based learner performance prediction.
+- Advanced feedback sentiment analysis using NLP.
+- Role-based access for administrators and instructors.
+- Automated email notifications for at-risk learners.
+- Advanced reporting and interactive filters.
+- Persistent cloud database integration.
+
+## 👩‍💻 Author
+
+**Tanvi Dhanokar**
+
+Computer Engineering Student | Data Analytics & Software Development
+
+- GitHub: [TanviDhanokar27](https://github.com/TanviDhanokar27)
+- Portfolio: [Personal Portfolio](https://tanvidhanokar27.github.io/tanvi-portfolio/#home)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
+
+**Project:** Mini LMS with Learner Analytics
+
+**Status:** Developed locally; cloud deployment preparation in progress.
