@@ -4,6 +4,13 @@ import sqlite3
 import pandas as pd
 import plotly.express as px
 from auth import login, logout
+from analytics import (
+    prepare_learner_data,
+    calculate_kpis,
+    get_risk_reason,
+    get_recommendation,
+    classify_feedback
+)
 
 DB_NAME = "lms_database.db"
 
@@ -709,50 +716,19 @@ elif menu == "Learner Analytics":
 
     if not df.empty:
 
-        df["last_active"] = pd.to_datetime(
-            df["last_active"], errors="coerce"
-        )
-
-        today = pd.Timestamp.today().normalize()
-
-        df["inactive_days"] = (
-            today - df["last_active"].dt.normalize()
-        ).dt.days
-
+        df = prepare_learner_data(df)
 
         
-        # ---------------- KPI CALCULATIONS ----------------
+# ---------------- KPI CALCULATIONS ----------------
 
-        total_students = df["student_id"].nunique()
-        total_enrolments = len(df)
+        kpis = calculate_kpis(df)
 
-        completion_rate = (
-            (df["progress"] >= 100).sum()
-            / total_enrolments * 100
-        )
+        total_students = kpis["total_students"]
+        total_enrolments = kpis["total_enrolments"]
+        completion_rate = kpis["completion_rate"]
+        average_score = kpis["average_score"]
+        at_risk_students = kpis["at_risk_students"]
 
-        average_score = df["quiz_score"].mean()
-
-        # At-risk rule:
-        # Score below 50 OR
-        # Progress below 30 AND inactive for 14+ days
-
-        df["risk_reason"] = ""
-
-        df.loc[
-            df["quiz_score"] < 50,
-            "risk_reason"
-        ] = "Low quiz score"
-
-        df.loc[
-            (df["progress"] < 30) &
-            (df["inactive_days"] >= 14),
-            "risk_reason"
-        ] = "Low progress and inactivity"
-
-        at_risk = df[df["risk_reason"] != ""]
-
-        at_risk_students = at_risk["student_id"].nunique()
 
         # ---------------- KPI DISPLAY ----------------
 
@@ -885,49 +861,22 @@ elif menu == "Learner Analytics":
             "support based on quiz scores, progress and inactivity."
         )
 
-        # Define risk conditions
 
-        def get_risk_reason(row):
-
-            reasons = []
-
-            if row["quiz_score"] < 50:
-                reasons.append("Low quiz performance")
-
-            if row["progress"] < 30:
-                reasons.append("Low course progress")
-
-            if pd.notna(row["inactive_days"]) and row["inactive_days"] >= 14:
-                reasons.append("Inactive for 14+ days")
-
-            return ", ".join(reasons)
-
-
-        def get_recommendation(row):
-
-            recommendations = []
-
-            if row["quiz_score"] < 50:
-                recommendations.append("Provide additional practice exercises")
-
-            if row["progress"] < 30:
-                recommendations.append("Schedule an instructor support session")
-
-            if pd.notna(row["inactive_days"]) and row["inactive_days"] >= 14:
-                recommendations.append("Send a follow-up reminder")
-
-            return " | ".join(recommendations)
-
-
-        df["Risk Reason"] = df.apply(get_risk_reason, axis=1)
-
-        df["Recommendation"] = df.apply(
-            get_recommendation, axis=1
-        )
-
-        at_risk = df[df["Risk Reason"] != ""].copy()
+        at_risk = df[
+            (df["quiz_score"] < 50) |
+            (df["progress"] < 30) |
+            (df["inactive_days"] >= 14)
+        ].copy()
 
         if not at_risk.empty:
+
+            at_risk["Risk Reason"] = at_risk.apply(
+                get_risk_reason, axis=1
+            )
+
+            at_risk["Recommendation"] = at_risk.apply(
+                get_recommendation, axis=1
+            )
 
             risk_display = at_risk[
                 [
@@ -963,8 +912,8 @@ elif menu == "Learner Analytics":
             )
 
         else:
-
             st.success("No at-risk learners identified!")
+
 
 
         # ---------------- COURSE SUMMARY ----------------
