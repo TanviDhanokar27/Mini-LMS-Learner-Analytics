@@ -14,11 +14,13 @@ def login():
     st.title("🎓 Mini LMS")
     st.subheader("Administrator / Examiner Login")
 
-    st.info(
-        "For examiner access, use the demo credentials "
-        "provided below."
-    )
+    st.info("Examiner Demo Access")
 
+    st.code(
+        f"Username: {st.secrets['demo']['username']}\n"
+        f"Password: {st.secrets['demo']['password']}",
+        language="text"
+    )
     with st.form("login_form"):
 
         username = st.text_input("Username")
