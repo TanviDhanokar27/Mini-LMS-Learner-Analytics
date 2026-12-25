@@ -11,6 +11,10 @@ from analytics import (
     get_recommendation,
     classify_feedback
 )
+from database import create_tables
+
+# Initialize database tables
+create_tables()
 
 DB_NAME = "lms_database.db"
 
